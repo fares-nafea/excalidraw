@@ -1920,7 +1920,7 @@ class App extends React.Component<AppProps, AppState> {
             <div
               key={el.id}
               className={clsx("excalidraw__embeddable-container", {
-                "is-hovered": isHovered,
+                "exc-is-hovered": isHovered,
               })}
               ref={this.remoteTransforms.overlayRef(el, (node, shown) => {
                 const visible = isVisible || shown !== el;
@@ -4319,7 +4319,7 @@ class App extends React.Component<AppProps, AppState> {
     // applied before the state change listeners below are notified, for
     // those that read theme-dependent styles
     this.excalidrawContainerRef.current?.classList.toggle(
-      "theme--dark",
+      "exc-theme--dark",
       this.state.theme === THEME.DARK,
     );
 

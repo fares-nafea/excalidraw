@@ -4,7 +4,7 @@
   --ImageExportModal-preview-border: #d6d6d6;
   --ImageExportModal-dimensions-color: var(--color-gray-70);
 
-  .ImageExportModal__scale {
+  .exc-image-export-modal__scale {
     position: relative;
     display: flex;
     flex-direction: column;
@@ -54,12 +54,12 @@
     }
   }
 
-  &.theme--dark {
+  &.exc-theme--dark {
     --ImageExportModal-preview-border: #5c5c5c;
     --ImageExportModal-dimensions-color: var(--color-gray-30);
   }
 
-  .ImageExportModal {
+  .exc-image-export-modal {
     display: flex;
     flex-direction: row;
     justify-content: space-between;

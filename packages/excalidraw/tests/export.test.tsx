@@ -427,14 +427,14 @@ describe("export scale & image export dialog", () => {
 
     // 1.5× matches dPR, is highlighted, and is active by default
     expect(
-      choices[1].classList.contains("ImageExportModal__scale__display"),
+      choices[1].classList.contains("exc-image-export-modal__scale__display"),
     ).toBe(true);
-    expect(choices[1].classList.contains("active")).toBe(true);
+    expect(choices[1].classList.contains("exc-active")).toBe(true);
     expect(
-      choices[0].classList.contains("ImageExportModal__scale__display"),
+      choices[0].classList.contains("exc-image-export-modal__scale__display"),
     ).toBe(false);
     const caption = document.querySelector<HTMLElement>(
-      ".ImageExportModal__scale__caption",
+      ".exc-image-export-modal__scale__caption",
     )!;
     expect(caption.textContent).toBe("your display");
 
@@ -459,9 +459,9 @@ describe("export scale & image export dialog", () => {
     expect(dimensions.textContent).toBe("120 × 160 px");
     // 1.5× stays highlighted even when inactive
     expect(
-      choices[1].classList.contains("ImageExportModal__scale__display"),
+      choices[1].classList.contains("exc-image-export-modal__scale__display"),
     ).toBe(true);
-    expect(choices[1].classList.contains("active")).toBe(false);
+    expect(choices[1].classList.contains("exc-active")).toBe(false);
 
     // toggling "Only selected" off expands bounds to both rects (240x200 + 20px padding = 260x220) at 2× -> 520 × 440 px
     const onlySelectedSwitch = document.querySelector<HTMLInputElement>(

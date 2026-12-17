@@ -105,8 +105,8 @@ export const Dialog = (props: DialogProps) => {
 
   return (
     <Modal
-      className={clsx("Dialog", props.className, {
-        "Dialog--fullscreen": isFullscreen,
+      className={clsx("exc-dialog", props.className, {
+        "exc-dialog--fullscreen": isFullscreen,
       })}
       labelledBy="dialog-title"
       maxWidth={getDialogSize(props.size)}
@@ -115,13 +115,13 @@ export const Dialog = (props: DialogProps) => {
     >
       <Island ref={setIslandNode}>
         {props.title && (
-          <h2 id={`${id}-dialog-title`} className="Dialog__title">
-            <span className="Dialog__titleContent">{props.title}</span>
+          <h2 id={`${id}-dialog-title`} className="exc-dialog__title">
+            <span className="exc-dialog__title-content">{props.title}</span>
           </h2>
         )}
         {isFullscreen && (
           <button
-            className="Dialog__close"
+            className="exc-dialog__close"
             onClick={onClose}
             title={t("buttons.close")}
             aria-label={t("buttons.close")}
@@ -130,7 +130,7 @@ export const Dialog = (props: DialogProps) => {
             {CloseIcon}
           </button>
         )}
-        <div className="Dialog__content">{props.children}</div>
+        <div className="exc-dialog__content">{props.children}</div>
       </Island>
     </Modal>
   );

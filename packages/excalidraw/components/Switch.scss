@@ -9,7 +9,7 @@
   --Switch-hover-background: var(--color-brand-hover);
   --Switch-active-background: var(--color-brand-active);
 
-  .Switch {
+  .exc-switch {
     position: relative;
     box-sizing: border-box;
 
@@ -33,7 +33,7 @@
       border: 1px solid var(--Switch-active-background);
     }
 
-    &.toggled {
+    &.exc-toggled {
       background: var(--color-primary);
       border: 1px solid var(--color-primary);
 
@@ -43,11 +43,11 @@
       }
     }
 
-    &.disabled {
+    &.exc-disabled {
       background: var(--Switch-track-background);
       border: 1px solid var(--Switch-disabled-border);
 
-      &.toggled {
+      &.exc-toggled {
         background: var(--Switch-disabled-toggled-background);
         border: 1px solid var(--Switch-disabled-toggled-background);
       }
@@ -75,7 +75,7 @@
       width: 12px;
     }
 
-    &.toggled:before {
+    &.exc-toggled:before {
       width: 14px;
       height: 14px;
       left: 22px;
@@ -84,16 +84,16 @@
       background: var(--Switch-track-background);
     }
 
-    &.toggled:active:before {
+    &.exc-toggled:active:before {
       width: 16px;
       left: 20px;
     }
 
-    &.disabled:before {
+    &.exc-disabled:before {
       background: var(--Switch-disabled-color);
     }
 
-    &.disabled.toggled:before {
+    &.exc-disabled.exc-toggled:before {
       background: var(--Switch-disabled-color);
     }
 

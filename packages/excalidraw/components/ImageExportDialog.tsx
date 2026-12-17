@@ -272,33 +272,33 @@ const ImageExportModal = ({
   ]);
 
   return (
-    <div className="ImageExportModal">
+    <div className="exc-image-export-modal">
       <h3>{t("imageExportDialog.header")}</h3>
-      <div className="ImageExportModal__preview">
+      <div className="exc-image-export-modal__preview">
         <div
-          className="ImageExportModal__preview__canvas"
+          className="exc-image-export-modal__preview__canvas"
           ref={previewContainerRef}
         >
           <div
-            className="ImageExportModal__preview__canvas__content"
+            className="exc-image-export-modal__preview__canvas__content"
             ref={previewRef}
             hidden={!!renderError}
           />
           {renderError && <ErrorCanvasPreview />}
           {!renderError && exportDimensions && (
             <div
-              className="ImageExportModal__preview__dimensions"
+              className="exc-image-export-modal__preview__dimensions"
               data-testid="image-export-dimensions"
             >
               {`${exportDimensions.width} \u00d7 ${exportDimensions.height} px`}
             </div>
           )}
         </div>
-        <div className="ImageExportModal__preview__filename">
+        <div className="exc-image-export-modal__preview__filename">
           {!nativeFileSystemSupported && (
             <input
               type="text"
-              className="TextInput"
+              className="exc-text-input"
               value={projectName}
               style={{ width: "30ch" }}
               onChange={(event) => {
@@ -313,7 +313,7 @@ const ImageExportModal = ({
           )}
         </div>
       </div>
-      <div className="ImageExportModal__settings">
+      <div className="exc-image-export-modal__settings">
         <h3>{t("imageExportDialog.header")}</h3>
         {hasSelection && (
           <ExportSetting
@@ -384,7 +384,7 @@ const ImageExportModal = ({
           label={t("imageExportDialog.label.scale")}
           name="exportScale"
         >
-          <div className="ImageExportModal__scale">
+          <div className="exc-image-export-modal__scale">
             <RadioGroup
               name="exportScale"
               value={exportScale}
@@ -409,14 +409,14 @@ const ImageExportModal = ({
                     `${scale}\u00d7`
                   ),
                   className: matchesDisplay
-                    ? "ImageExportModal__scale__display"
+                    ? "exc-image-export-modal__scale__display"
                     : undefined,
                 };
               })}
             />
             {deviceExportScale !== null && (
               <Tooltip
-                className="ImageExportModal__scale__caption"
+                className="exc-image-export-modal__scale__caption"
                 label={t("imageExportDialog.tooltip.scaleMatchesDisplay", {
                   percent: Math.round(deviceExportScale * 100),
                 })}
@@ -431,9 +431,9 @@ const ImageExportModal = ({
           </div>
         </ExportSetting>
 
-        <div className="ImageExportModal__settings__buttons">
+        <div className="exc-image-export-modal__settings__buttons">
           <FilledButton
-            className="ImageExportModal__settings__buttons__button"
+            className="exc-image-export-modal__settings__buttons__button"
             label={t("imageExportDialog.title.exportToPng")}
             onClick={() =>
               onExportImage(EXPORT_IMAGE_TYPES.png, exportedElements, {
@@ -445,7 +445,7 @@ const ImageExportModal = ({
             {t("imageExportDialog.button.exportToPng")}
           </FilledButton>
           <FilledButton
-            className="ImageExportModal__settings__buttons__button"
+            className="exc-image-export-modal__settings__buttons__button"
             label={t("imageExportDialog.title.exportToSvg")}
             onClick={() =>
               onExportImage(EXPORT_IMAGE_TYPES.svg, exportedElements, {
@@ -458,7 +458,7 @@ const ImageExportModal = ({
           </FilledButton>
           {(probablySupportsClipboardBlob || isFirefox) && (
             <FilledButton
-              className="ImageExportModal__settings__buttons__button"
+              className="exc-image-export-modal__settings__buttons__button"
               label={t("imageExportDialog.title.copyPngToClipboard")}
               status={copyStatus}
               onClick={async () => {
@@ -496,10 +496,10 @@ const ExportSetting = ({
   name,
 }: ExportSettingProps) => {
   return (
-    <div className="ImageExportModal__settings__setting">
+    <div className="exc-image-export-modal__settings__setting">
       <label
         htmlFor={name}
-        className="ImageExportModal__settings__setting__label"
+        className="exc-image-export-modal__settings__setting__label"
       >
         {label}
         {tooltip && (
@@ -508,7 +508,7 @@ const ExportSetting = ({
           </Tooltip>
         )}
       </label>
-      <div className="ImageExportModal__settings__setting__content">
+      <div className="exc-image-export-modal__settings__setting__content">
         {children}
       </div>
     </div>
